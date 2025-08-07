@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iniciar Sesión</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="form-box">
+      <h2>¡Hola!</h2>
+      <p>Bienvenido</p>
+      <h3>Iniciar Sesión</h3>
+      <form action="login.php" method="post" id="formLogin">
+        <input type="email" name="correo" id="correo" placeholder="Correo electrónico" required />
+        <input type="password" name="contrasena" id="contrasena" placeholder="Contraseña" required />
+        <button type="submit">Iniciar sesión</button>
+        <button type="button" class="clear-btn" onclick="limpiarLogin()">Borrar datos</button>
+        <p>¿No tienes cuenta? <a href="registro.html">Regístrate</a></p>
+      </form>
+      <div id="mensajeRegistro" style="color: green; font-weight: bold; margin-top: 15px;"></div>
+    </div>
+  </div>
+
+  <script>
+    function limpiarLogin() {
+      document.getElementById("correo").value = "";
+      document.getElementById("contrasena").value = "";
+    }
+
+    // Mostrar mensaje si viene registro exitoso
+    window.onload = function () {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("registro") === "exitoso") {
+        document.getElementById("mensajeRegistro").textContent =
+          "✅ Registro exitoso. Por favor, inicia sesión.";
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ficha de Salud Personal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif; /* Fuente estándar sin importar Google Fonts */
+      background-color: #f0f8ff;
+      margin: 0;
+      padding: 20px;
+      color: #003366;
+    }
+
+    .contenedor {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+      border-top: 10px solid #4da6ff; /* Azul más claro */
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #4da6ff; /* Azul más claro */
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .seccion {
+      margin-top: 30px;
+      border-top: 2px solid #cceeff;
+      padding-top: 20px;
+    }
+
+    .boton-imprimir {
+      display: block;
+      margin: 30px auto 10px;
+      padding: 10px 25px;
+      background-color: #4da6ff; /* Azul más claro */
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .boton-imprimir:hover {
+      background-color: #3399ff;
+    }
+
+    .boton-volver {
+      display: block;
+      text-align: center;
+      margin: 10px auto 30px;
+      padding: 10px 25px;
+      background-color: #ccc;
+      color: #003366;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      width: fit-content;
+      transition: background-color 0.3s ease;
+    }
+
+    .boton-volver:hover {
+      background-color: #bbb;
+    }
+
+    @media print {
+      .boton-imprimir, .boton-volver {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenedor">
+    <h1>Ficha de Salud Personal</h1>
+    <p style="text-align:center;">Información básica de salud para uso personal u hospitalario</p>
+
+    <div class="seccion">
+      <h2>Datos Personales</h2>
+      <label>Nombre completo:</label>
+      <input type="text" placeholder="Ingrese su nombre completo">
+
+      <label>Edad:</label>
+      <input type="number" placeholder="Ingrese su edad">
+
+      <label>Sexo:</label>
+      <select>
+        <option value="">Seleccione su sexo</option>
+        <option>Masculino</option>
+        <option>Femenino</option>
+        <option>Otro</option>
+      </select>
+
+      <label>Fecha de nacimiento:</label>
+      <input type="date">
+
+      <label>Tipo de sangre:</label>
+      <select>
+        <option value="">Seleccione su tipo de sangre</option>
+        <option>A+</option>
+        <option>A-</option>
+        <option>B+</option>
+        <option>B-</option>
+        <option>AB+</option>
+        <option>AB-</option>
+        <option>O+</option>
+        <option>O-</option>
+      </select>
+
+      <label>Alergias (si aplica):</label>
+      <textarea placeholder="Escriba aquí cualquier alergia que tenga"></textarea>
+    </div>
+
+    <div class="seccion">
+      <h2>Salud General</h2>
+      <label>¿Padece alguna enfermedad crónica?</label>
+      <textarea placeholder="Ej. diabetes, hipertensión, asma..."></textarea>
+
+      <label>¿Toma algún medicamento actualmente?</label>
+      <textarea placeholder="Escriba aquí el nombre de los medicamentos"></textarea>
+
+      <label>¿Fuma o consume alcohol?</label>
+      <textarea placeholder="Describa sus hábitos si aplica"></textarea>
+
+      <label>Observaciones adicionales:</label>
+      <textarea placeholder="Cualquier otra información relevante sobre su salud"></textarea>
+    </div>
+
+    <div class="seccion">
+      <h2>Antecedentes Familiares</h2>
+      <label>¿Algún familiar cercano ha padecido enfermedades hereditarias importantes?</label>
+      <textarea placeholder="Ej. cáncer, diabetes, enfermedades del corazón..."></textarea>
+    </div>
+
+    <div class="seccion">
+      <h2>Notas Personales</h2>
+      <label>Motivo por el cual llena esta ficha:</label>
+      <textarea placeholder="Ej. consulta médica, control de salud, hospitalización..."></textarea>
+
+      <label>Observaciones o comentarios personales:</label>
+      <textarea placeholder="Agregue aquí cualquier información adicional que desee compartir"></textarea>
+    </div>
+
+    <button class="boton-imprimir" onclick="window.print()">🖨 Imprimir ficha</button>
+
+    <a href="menu.php" class="boton-volver">🏠 Volver al menú</a>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Salud y Bienestar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f8ff;
+            color: #003366;
+        }
+
+        header {
+            background-color: #0099cc;
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+        }
+
+        nav {
+            background-color: #0077b3;
+            text-align: center;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Botón volver al menú principal justo después del nav */
+        .boton-volver-desde-nav {
+            display: block;
+            width: fit-content;
+            margin: 15px auto;
+            padding: 10px 30px;
+            background-color: #005580;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 10px;
+            transition: background-color 0.3s ease;
+            font-size: 16px;
+            box-shadow: 0 3px 6px rgba(0, 85, 128, 0.5);
+            max-width: 200px;
+            text-align: center;
+        }
+        .boton-volver-desde-nav:hover {
+            background-color: #004466;
+        }
+
+        section {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .articulo {
+            background-color: #ffffff;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 153, 204, 0.2);
+        }
+
+        .articulo img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        /* Imagen más grande solo para Sobrepeso */
+        .img-grande {
+            max-height: 400px !important;
+        }
+
+        footer {
+            background-color: #0077b3;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #005580;
+        }
+
+        ul {
+            text-align: left;
+            margin-left: 40px;
+        }
+
+        /* Botón flotante para volver arriba */
+        .btn-arriba {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #0099cc;
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 50%;
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: background-color 0.3s ease;
+            z-index: 1001;
+        }
+
+        .btn-arriba:hover {
+            background-color: #006699;
+        }
+
+        /* Botón flotante para bajar al pie (esquina inferior izquierda) */
+        .btn-abajo {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: #0099cc;
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 50%;
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: background-color 0.3s ease;
+            z-index: 1001;
+        }
+
+        .btn-abajo:hover {
+            background-color: #006699;
+        }
+
+        /* Botón para volver al menú principal inferior */
+        .boton-volver {
+            display: block;
+            text-align: center;
+            margin: 40px auto 0;
+            padding: 12px 30px;
+            background-color: #005580;
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            width: fit-content;
+            transition: background-color 0.3s ease;
+        }
+
+        .boton-volver:hover {
+            background-color: #004466;
+        }
+
+        /* Responsive - para móviles */
+        @media (max-width: 600px) {
+            nav {
+                padding: 10px 5px;
+            }
+            nav a {
+                display: inline-block;
+                margin: 5px 8px;
+                font-size: 14px;
+            }
+            section {
+                padding: 20px 10px;
+                max-width: 95%;
+            }
+            .articulo {
+                padding: 15px;
+                margin-bottom: 20px;
+            }
+            .articulo img {
+                max-height: 250px;
+            }
+            .boton-volver,
+            .boton-volver-desde-nav {
+                width: 90%;
+                font-size: 14px;
+                padding: 10px;
+                margin: 15px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="inicio">
+        <h1 class="titulo-principal">Información confiable sobre salud, prevención y bienestar</h1>
+    </header>
+
+    <nav>
+        <a href="#garganta">Dolor de garganta</a>
+        <a href="#prevencion">Prevención</a>
+        <a href="#chequeos">Chequeos</a>
+        <a href="#alimentacion">Alimentación</a>
+        <a href="#saludmental">Salud mental</a>
+        <a href="#sueno">Sueño y descanso</a>
+        <a href="#quemadura">Quemadura</a>
+        <a href="#mareo">Mareo</a>
+        <a href="#sobrepeso">Sobrepeso</a>
+    </nav>
+
+    <!-- Botón volver al menú principal debajo del nav -->
+    <a href="menu.php" class="boton-volver-desde-nav">Volver al Menú Principal</a>
+
+    <section id="garganta">
+        <h2>😷 ¿Qué hacer si tienes dolor de garganta?</h2>
+        <div class="articulo">
+            <p>El dolor de garganta es una molestia común. Para aliviarlo:</p>
+            <ul>
+                <li>Bebe líquidos tibios como té con miel.</li>
+                <li>Evita el tabaco y el aire seco.</li>
+                <li>Haz gárgaras con agua tibia con sal.</li>
+                <li>Consulta si hay fiebre o dolor persistente.</li>
+            </ul>
+            <img src="dolor de garganta.jpg" alt="Persona con dolor de garganta" />
+        </div>
+    </section>
+
+    <section id="prevencion">
+        <h2>💨 ¿Cómo prevenir enfermedades respiratorias?</h2>
+        <div class="articulo">
+            <ul>
+                <li>Evita corrientes de aire y cambios bruscos de temperatura.</li>
+                <li>Usa ropa adecuada y cubrebocas si es necesario.</li>
+                <li>Ventila los espacios cerrados.</li>
+                <li>Lávate las manos frecuentemente.</li>
+            </ul>
+            <img src="prevencion enfermedares respiratorias.jpg" alt="Prevención enfermedades respiratorias" />
+        </div>
+    </section>
+
+    <section id="chequeos">
+        <h2>🔍 La importancia del chequeo médico anual</h2>
+        <div class="articulo">
+            <p>Los chequeos permiten detectar enfermedades a tiempo:</p>
+            <ul>
+                <li>Hipertensión, diabetes, colesterol, etc.</li>
+                <li>La detección temprana mejora el tratamiento.</li>
+            </ul>
+            <img src="consulta doctor.jpg" alt="Consulta médica" />
+        </div>
+    </section>
+
+    <section id="alimentacion">
+        <h2>🥦 Alimentación saludable para fortalecer el cuerpo</h2>
+        <div class="articulo">
+            <ul>
+                <li>Consume frutas, verduras y proteínas magras.</li>
+                <li>Evita alimentos ultraprocesados.</li>
+                <li>Hidrátate con agua natural.</li>
+            </ul>
+            <img src="saludable2.jpg" alt="Comida saludable" />
+        </div>
+    </section>
+
+    <section id="saludmental">
+        <h2>🧠 Salud mental: tan importante como la física</h2>
+        <div class="articulo">
+            <ul>
+                <li>Habla con personas de confianza.</li>
+                <li>Haz ejercicio y duerme bien.</li>
+                <li>Evita el aislamiento y el exceso de redes sociales.</li>
+            </ul>
+            <img src="relagado3.jpg" alt="Relajación mental" />
+        </div>
+    </section>
+
+    <section id="sueno">
+        <h2>😴 Importancia del sueño y el descanso</h2>
+        <div class="articulo">
+            <ul>
+                <li>Duerme de 7 a 9 horas diarias.</li>
+                <li>Evita el celular antes de dormir.</li>
+                <li>Mantén una rutina de sueño con luces bajas.</li>
+            </ul>
+            <img src="sueño.jpg" alt="Persona durmiendo" />
+        </div>
+    </section>
+
+    <section id="quemadura">
+        <h2>🔥 ¿Qué hacer si tengo una quemadura de primer grado?</h2>
+        <div class="articulo">
+            <ul>
+                <li>Aplica agua fría sobre la zona afectada durante 10-15 minutos.</li>
+                <li>Usa una crema hidratante con aloe vera o manteca de cacao.</li>
+                <li>Cubre con una gasa estéril sin presionar.</li>
+                <li>Si hay dolor, puedes tomar un analgésico como ibuprofeno.</li>
+                <li>Si es más grave, busca atención médica inmediata.</li>
+            </ul>
+            <img src="quemadura3.jpg" alt="Quemadura" />
+        </div>
+    </section>
+
+    <section id="mareo">
+        <h2>😵‍💫 ¿Qué hacer si tengo un mareo?</h2>
+        <div class="articulo">
+            <ul>
+                <li>Siéntate o acuéstate de inmediato para evitar caídas.</li>
+                <li>Bebe agua para combatir la deshidratación.</li>
+                <li>Come algo si tienes bajo el azúcar en sangre.</li>
+                <li>Evita movimientos bruscos y luces fuertes.</li>
+                <li>Consulta a un médico si es frecuente.</li>
+            </ul>
+            <img src="mareos.jpg" alt="Mareo" />
+        </div>
+    </section>
+
+    <section id="sobrepeso">
+        <h2>🍔 ¿Qué hacer si tengo sobrepeso?</h2>
+        <div class="articulo">
+            <ul>
+                <li>Consulta a un médico para un plan personalizado.</li>
+                <li>Adopta una dieta equilibrada y haz ejercicio.</li>
+                <li>Bebe agua antes de comer.</li>
+                <li>Evita comida rápida, prefiere comida natural.</li>
+                <li>Muévete más para evitar el sedentarismo.</li>
+            </ul>
+            <img src="corriendo3.jpg" alt="Sobrepeso" class="img-grande" />
+        </div>
+    </section>
+
+    <a href="menu.php" class="boton-volver">Volver al Menú Principal</a>
+
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'});" class="btn-arriba" aria-label="Subir arriba">↑</button>
+    <button onclick="document.getElementById('footer').scrollIntoView({behavior: 'smooth'});" class="btn-abajo" aria-label="Bajar al pie">↓</button>
+
+    <footer id="footer">
+        <p>2025 Salud y Bienestar</p>
+    </footer>
+
+</body>
+</html>

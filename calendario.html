@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario de Actividades</title>
+  <style>
+    :root {
+      --verde-menta: #c2f2d0;
+      --azul-hielo: #e6f7ff;
+      --azul-claro: #0099cc;
+      --azul-oscuro: #003366;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: var(--azul-hielo);
+      color: var(--azul-oscuro);
+    }
+
+    header {
+      background-color: var(--azul-claro);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .frase-divertida {
+      background-color: var(--verde-menta);
+      text-align: center;
+      padding: 10px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .calendario {
+      display: grid;
+      grid-template-columns: 100px repeat(7, 1fr);
+      border-top: 2px solid var(--azul-claro);
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .hora {
+      padding: 10px;
+      border-bottom: 1px solid #ccc;
+      text-align: center;
+      font-weight: bold;
+      background-color: #d9f4ff;
+    }
+
+    .dia {
+      padding: 10px;
+      font-weight: bold;
+      text-align: center;
+      border: 1px solid #ddd;
+      border-bottom: 2px solid var(--azul-claro);
+    }
+
+    .celda {
+      min-height: 60px;
+      border: 1px solid #ccc;
+      padding: 4px;
+      position: relative;
+      background-color: white;
+      transition: background-color 0.3s ease;
+    }
+
+    .editable {
+      width: 100%;
+      height: 100%;
+      resize: none;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .btns {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+    }
+
+    .btns button {
+      margin-left: 2px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.2s ease;
+    }
+
+    .btns button:hover {
+      transform: scale(1.3);
+    }
+
+    .celda.verde {
+      background-color: #c0f5c8;
+    }
+
+    .celda.rojo {
+      background-color: #f8c0c0;
+    }
+
+    .mensaje-flotante {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      background-color: var(--verde-menta);
+      color: #003300;
+      padding: 10px 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      font-weight: bold;
+      z-index: 1000;
+    }
+
+    .botones {
+      text-align: center;
+      margin: 20px;
+    }
+
+    .botones button {
+      padding: 10px 20px;
+      margin: 5px;
+      background-color: var(--azul-claro);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .botones button:hover {
+      background-color: #0077b3;
+    }
+
+    .boton-volver {
+      display: block;
+      text-align: center;
+      margin: 10px auto 30px;
+      padding: 10px 25px;
+      background-color: #ccc;
+      color: var(--azul-oscuro);
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      width: fit-content;
+      transition: background-color 0.3s ease;
+    }
+
+    .boton-volver:hover {
+      background-color: #bbb;
+    }
+
+    .mensaje-final {
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: bold;
+      color: #006600;
+    }
+
+    footer {
+      text-align: center;
+      background-color: var(--azul-claro);
+      color: white;
+      padding: 15px;
+    }
+
+    .subir {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--azul-claro);
+      color: white;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      z-index: 999;
+    }
+
+    @media (max-width: 768px) {
+      .frase-divertida,
+      .mensaje-flotante {
+        font-size: 14px;
+        padding: 8px;
+      }
+
+      .calendario {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .celda, .hora, .dia {
+        min-width: 100px;
+      }
+
+      .botones button, .boton-volver {
+        width: 90%;
+        font-size: 14px;
+      }
+
+      .mensaje-final {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Calendario de Actividades Semanales</h1>
+</header>
+
+<div class="frase-divertida">
+  ¿Se te olvidó la cita con el doctor? ¿O peor... la cita con tu novia? 😵‍💫<br>
+  ✨ ¡Tranquilo, este calendario es tu salvavidas!
+</div>
+
+<div class="mensaje-flotante">
+  ¿Cumpliste tus actividades? ✅ dale al verde o ❌ al rojo
+</div>
+
+<!-- Calendario -->
+<div class="calendario" id="contenido-pdf">
+  <div class="hora"></div>
+  <div class="dia">Lunes</div>
+  <div class="dia">Martes</div>
+  <div class="dia">Miércoles</div>
+  <div class="dia">Jueves</div>
+  <div class="dia">Viernes</div>
+  <div class="dia">Sábado</div>
+  <div class="dia">Domingo</div>
+</div>
+
+<!-- Botones -->
+<div class="botones">
+  <button onclick="borrarTodo()">🗑 Borrar todas las actividades</button>
+  <button onclick="window.print()">🖨 Imprimir calendario</button>
+</div>
+
+<a href="menu.php" class="boton-volver">🏠 Volver al menú</a>
+
+<p class="mensaje-final">¿Cumpliste tus deberes esta semana? ¡Espero que sí! 💪</p>
+
+<footer>
+  <p>© 2025 Calendario de Salud</p>
+</footer>
+
+<button class="subir" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">🔝</button>
+
+<script>
+  const calendario = document.querySelector(".calendario");
+  const dias = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"];
+  const horas = [];
+  for (let h = 6; h <= 23; h++) {
+    horas.push(h < 12 ? `${h} AM` : `${h === 12 ? 12 : h - 12} PM`);
+  }
+
+  horas.forEach((horaLabel, i) => {
+    const horaDiv = document.createElement("div");
+    horaDiv.className = "hora";
+    horaDiv.textContent = horaLabel;
+    calendario.appendChild(horaDiv);
+
+    dias.forEach((dia) => {
+      const celda = document.createElement("div");
+      celda.className = `celda`;
+      celda.dataset.dia = dia;
+      celda.dataset.hora = i + 6;
+
+      const textarea = document.createElement("textarea");
+      textarea.className = "editable";
+      textarea.placeholder = "¿Qué planeas?...";
+      textarea.value = localStorage.getItem(`${dia}_${i + 6}`) || "";
+      textarea.addEventListener("blur", () => {
+        localStorage.setItem(`${dia}_${i + 6}`, textarea.value);
+      });
+
+      const estadoGuardado = localStorage.getItem(`${dia}_${i + 6}_estado`);
+      if (estadoGuardado === "verde") {
+        celda.classList.add("verde");
+      } else if (estadoGuardado === "rojo") {
+        celda.classList.add("rojo");
+      }
+
+      const btns = document.createElement("div");
+      btns.className = "btns";
+
+      const checkBtn = document.createElement("button");
+      checkBtn.innerHTML = "✅";
+      checkBtn.title = "Cumplido";
+      checkBtn.onclick = () => {
+        celda.classList.remove("rojo");
+        celda.classList.add("verde");
+        localStorage.setItem(`${dia}_${i + 6}_estado`, "verde");
+      };
+
+      const xBtn = document.createElement("button");
+      xBtn.innerHTML = "❌";
+      xBtn.title = "No cumplido";
+      xBtn.onclick = () => {
+        celda.classList.remove("verde");
+        celda.classList.add("rojo");
+        localStorage.setItem(`${dia}_${i + 6}_estado`, "rojo");
+      };
+
+      const trashBtn = document.createElement("button");
+      trashBtn.innerHTML = "🗑";
+      trashBtn.title = "Borrar esta actividad";
+      trashBtn.onclick = () => {
+        textarea.value = "";
+        localStorage.removeItem(`${dia}_${i + 6}`);
+        localStorage.removeItem(`${dia}_${i + 6}_estado`);
+        celda.classList.remove("verde", "rojo");
+      };
+
+      btns.appendChild(checkBtn);
+      btns.appendChild(xBtn);
+      btns.appendChild(trashBtn);
+
+      celda.appendChild(textarea);
+      celda.appendChild(btns);
+      calendario.appendChild(celda);
+    });
+  });
+
+  function borrarTodo() {
+    if (confirm("¿Seguro que deseas borrar todas las actividades?")) {
+      document.querySelectorAll(".editable").forEach(t => {
+        t.value = "";
+        const clave = `${t.parentElement.dataset.dia}_${t.parentElement.dataset.hora}`;
+        localStorage.removeItem(clave);
+        localStorage.removeItem(clave + "_estado");
+        t.parentElement.classList.remove("verde", "rojo");
+      });
+    }
+  }
+</script>
+
+</body>
+</html>
